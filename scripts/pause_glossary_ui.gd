@@ -46,6 +46,11 @@ const COLOR_BORDER := Color("#A27A48")
 const COLOR_TEXT := Color("#F8E5B6")
 const COLOR_MUTED := Color("#DAE5D8")
 
+const COLOR_BUTTON_GOLD := Color("#D99B28")
+const COLOR_BUTTON_HOVER := Color("#F2BD45")
+const COLOR_BUTTON_PRESSED := Color("#B87919")
+const COLOR_BUTTON_BORDER := Color("ba8200ff")
+
 var _game: Node = null
 var _font: Font = null
 var _entries: Array[Dictionary] = []
@@ -102,11 +107,14 @@ func _exit_tree() -> void:
 
 
 func _process(_delta: float) -> void:
-	# Os atalhos somem durante os painéis e após a missão.
-	if _pause_button != null and _book_button != null and not _paused_here:
-		var show_buttons: bool = not _game_finished()
-		_pause_button.visible = show_buttons
-		_book_button.visible = show_buttons
+	if _pause_button != null and not _paused_here:
+		_pause_button.visible = (
+			not _game_finished()
+			and not _stall_is_open()
+		)
+
+	if _book_button != null and not _paused_here:
+		_book_button.visible = not _game_finished()
 
 
 func _game_finished() -> bool:
@@ -169,13 +177,14 @@ func _build_interface() -> void:
 	_book_button = _button("", _open_glossary, false)
 	_book_button.name = "GlossaryBookButton"
 	_book_button.tooltip_text = "Abrir glossário de alimentos"
-	_book_button.custom_minimum_size = Vector2(52.0, 52.0)
+	_book_button.custom_minimum_size = Vector2(62.0, 62.0)
+	_apply_hud_button_style(_book_button)
 	_screen_root.add_child(_book_button)
 	_book_button.anchor_left = 0.5
 	_book_button.anchor_right = 0.5
-	_book_button.offset_left = 112.0
+	_book_button.offset_left = 90.0
 	_book_button.offset_right = 164.0
-	_book_button.offset_top = 15.0
+	_book_button.offset_top = 11.5
 	_book_button.offset_bottom = 64.0
 	if ResourceLoader.exists(BOOK_ICON_PATH):
 		_book_button.icon = load(BOOK_ICON_PATH) as Texture2D
@@ -189,6 +198,7 @@ func _build_interface() -> void:
 	_pause_button.name = "PauseButton"
 	_pause_button.tooltip_text = "Pausar jogo (Esc)"
 	_pause_button.custom_minimum_size = Vector2(60.0, 60.0)
+	_apply_hud_button_style(_pause_button)
 	_pause_button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_screen_root.add_child(_pause_button)
 	_pause_button.anchor_left = 1.0
@@ -242,6 +252,26 @@ func _build_interface() -> void:
 	_glossary_panel.hide()
 	_confirm_panel.hide()
 
+func _apply_hud_button_style(button: Button) -> void:
+	button.add_theme_stylebox_override(
+		"normal",
+		_style(COLOR_BUTTON_GOLD, COLOR_BUTTON_BORDER, 3)
+	)
+
+	button.add_theme_stylebox_override(
+		"hover",
+		_style(COLOR_BUTTON_HOVER, COLOR_BUTTON_BORDER, 3)
+	)
+
+	button.add_theme_stylebox_override(
+		"pressed",
+		_style(COLOR_BUTTON_PRESSED, COLOR_BUTTON_BORDER, 3)
+	)
+
+	button.add_theme_stylebox_override(
+		"focus",
+		_style(COLOR_BUTTON_HOVER, COLOR_BUTTON_BORDER, 3)
+	)
 
 func _build_pause_panel() -> void:
 	var box := _panel_contents(_pause_panel)
@@ -415,7 +445,7 @@ func _button(text_value: String, callback: Callable, wide: bool = true) -> Butto
 	button.add_theme_color_override("font_color", COLOR_TEXT)
 	button.add_theme_color_override("font_hover_color", Color.WHITE)
 	button.add_theme_color_override("font_pressed_color", Color.WHITE)
-	button.add_theme_stylebox_override("normal", _style(Color("#4C392D"), COLOR_BORDER, 2))
+	button.add_theme_stylebox_override("normal", _style(Color("513900ff"), COLOR_BORDER, 2))
 	button.add_theme_stylebox_override("hover", _style(Color("#654B35"), Color("#F2CF91"), 2))
 	button.add_theme_stylebox_override("pressed", _style(Color("#30251D"), COLOR_BORDER, 2))
 	button.pressed.connect(_play_pause_glossary_click)
@@ -539,11 +569,29 @@ func _resume_game() -> void:
 	_search_input.release_focus()
 	_overlay.hide()
 	_paused_here = false
+
 	get_tree().paused = false
 	AudioManager.set_gameplay_audio_paused(false)
-	var show_buttons: bool = not _game_finished()
-	_pause_button.visible = show_buttons
-	_book_button.visible = show_buttons
+
+	# O livro permanece disponível durante a barraca.
+	_book_button.visible = not _game_finished()
+
+	# A pausa só aparece quando a barraca estiver fechada.
+	_pause_button.visible = (
+		not _game_finished()
+		and not _stall_is_open()
+	)
+	
+func _stall_is_open() -> bool:
+	if not is_instance_valid(_game):
+		return false
+
+	var stall: Node = _game.get_node_or_null("StallMenu")
+
+	if stall == null:
+		return false
+
+	return bool(stall.get("is_open"))
 
 
 func _show_pause_panel() -> void:

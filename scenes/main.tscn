@@ -142,6 +142,7 @@ feedback_duration = 3.5
 reaction_normal = ExtResource("2_5q0nq")
 reaction_happy = ExtResource("3_dgi5k")
 reaction_confused = ExtResource("4_j8jky")
+reaction_duration = 2.0
 debug_start_completed_orders = 25
 enable_multiple_customers = true
 
@@ -177,7 +178,7 @@ polygon = PackedVector2Array(16, 248, 49, 257, 84, 262, 139, 270, 177, 283, 226,
 navigation_polygon = SubResource("NavigationPolygon_shn1o")
 
 [node name="StallGraos" parent="." unique_id=1506693563 instance=ExtResource("5_tefeu")]
-position = Vector2(476, 695)
+position = Vector2(474, 706)
 scale = Vector2(2, 2)
 
 [node name="StallProteinas" parent="." unique_id=927631760 instance=ExtResource("6_85g3d")]
@@ -294,9 +295,9 @@ theme_override_fonts/font = ExtResource("25_5q0nq")
 [node name="MissionBar" type="Panel" parent="HUD/HUDRoot" unique_id=1449468800]
 layout_mode = 1
 offset_left = 165.0
-offset_top = 30.0
+offset_top = 44.0
 offset_right = 403.0
-offset_bottom = 115.0
+offset_bottom = 129.0
 scale = Vector2(1.4, 1.4)
 
 [node name="Frame" type="TextureRect" parent="HUD/HUDRoot/MissionBar" unique_id=1012682952]
@@ -353,9 +354,9 @@ text = "Pedidos: 0/26"
 [node name="PlayerReactionPanel" type="Control" parent="HUD/HUDRoot" unique_id=1985925645]
 anchors_preset = 0
 offset_left = 30.0
-offset_top = 30.0
+offset_top = 39.0
 offset_right = 115.0
-offset_bottom = 115.0
+offset_bottom = 124.0
 scale = Vector2(1.5, 1.5)
 
 [node name="ReactionFrame" type="TextureRect" parent="HUD/HUDRoot/PlayerReactionPanel" unique_id=18022013]
@@ -611,7 +612,11 @@ text = "Voltar ao menu"
 [node name="StallMenu" parent="." unique_id=1987879512 groups=["stall_menu"] instance=ExtResource("7_o6xl0")]
 
 [node name="Customer" parent="." unique_id=195256673 instance=ExtResource("4_tbgi4")]
-position = Vector2(458, 1200)
+position = Vector2(671, 1168)
+is_ambient = true
+
+[node name="Customer7" parent="." unique_id=1017609159 instance=ExtResource("4_tbgi4")]
+position = Vector2(970, 1332)
 is_ambient = true
 
 [node name="Customer2" parent="." unique_id=1554272385 instance=ExtResource("4_tbgi4")]
@@ -622,8 +627,12 @@ is_ambient = true
 position = Vector2(1647, 637)
 is_ambient = true
 
+[node name="Customer6" parent="." unique_id=2122562380 instance=ExtResource("4_tbgi4")]
+position = Vector2(1945, 527)
+is_ambient = true
+
 [node name="Customer4" parent="." unique_id=239198871 instance=ExtResource("4_tbgi4")]
-position = Vector2(1803, 1222)
+position = Vector2(1598, 1279)
 is_ambient = true
 
 [node name="Decoracao" type="Node2D" parent="." unique_id=1860637841]

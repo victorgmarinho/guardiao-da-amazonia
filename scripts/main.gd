@@ -1938,6 +1938,7 @@ func return_to_main_menu() -> void:
 	var destination_path: String = "res://scenes/main_menu.tscn"
 
 	# O epílogo só aparece depois de vencer a missão.
+	
 	if mission_won:
 		destination_path = "res://scenes/epilogue_victory.tscn"
 

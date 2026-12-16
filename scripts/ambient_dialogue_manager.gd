@@ -37,13 +37,24 @@ func _has_active_order() -> bool:
 func request_dialogue(speaker: Customer, phrase: String) -> bool:
 	if not is_instance_valid(speaker) or phrase.is_empty():
 		return false
-	if is_instance_valid(active_speaker) or cooldown > 0.0 or _has_active_order():
+
+	if is_instance_valid(active_speaker):
 		return false
-	if speaker.current_state != Customer.State.SOCIALIZING and speaker.current_state != Customer.State.CHATTING:
+
+	if _has_active_order():
 		return false
+
+	# Conversas em dupla ignoram o cooldown.
+	if speaker.current_state == Customer.State.SOCIALIZING:
+		if cooldown > 0.0:
+			return false
+	elif speaker.current_state != Customer.State.CHATTING:
+		return false
+
 	active_speaker = speaker
 	remaining_duration = dialogue_duration
 	speaker.show_dialogue_bubble(phrase)
+
 	return true
 
 func finish_dialogue(speaker: Customer) -> void:

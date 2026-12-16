@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://si58oe8e7cbt" path="res://assets/characters/sauim/move/1.png" id="15_l4k1o"]
 [ext_resource type="Texture2D" uid="uid://b31jfosu4cjma" path="res://assets/characters/sauim/move/2.png" id="16_6iii1"]
 [ext_resource type="Texture2D" uid="uid://rwka7tru767u" path="res://assets/characters/sauim/move/3.png" id="17_qqay8"]
+[ext_resource type="Script" uid="uid://cxgtd6watyvcg" path="res://scripts/tip_layer.gd" id="18_0jy7r"]
 [ext_resource type="FontFile" uid="uid://bmurncvl25m2s" path="res://fonts/PixelifySans-VariableFont_wght.ttf" id="18_6ty5d"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_106rf"]
@@ -90,6 +91,17 @@ animations = [{
 "speed": 6.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0jy7r"]
+bg_color = Color(0, 0, 0, 0.7882353)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="Sauim" type="Node2D" unique_id=949723418]
 scale = Vector2(2, 2)
 script = ExtResource("1_0irlo")
@@ -98,28 +110,34 @@ script = ExtResource("1_0irlo")
 sprite_frames = SubResource("SpriteFrames_106rf")
 animation = &"move"
 
-[node name="TipBubble" type="PanelContainer" parent="." unique_id=1256714367]
+[node name="TipLayer" type="CanvasLayer" parent="." unique_id=881972882]
+layer = 10
+script = ExtResource("18_0jy7r")
+bubble_offset = Vector2(0, 80)
+
+[node name="TipBubble" type="PanelContainer" parent="TipLayer" unique_id=1256714367]
 z_index = 10
 custom_minimum_size = Vector2(220, 0)
-offset_left = -110.0
-offset_top = -85.0
-offset_right = 130.0
-offset_bottom = -42.0
+offset_left = -220.0
+offset_top = -170.0
+offset_right = 185.88239
+offset_bottom = -100.0
 scale = Vector2(0.85, 0.85)
 mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0jy7r")
 
-[node name="MarginContainer" type="MarginContainer" parent="TipBubble" unique_id=398748204]
+[node name="MarginContainer" type="MarginContainer" parent="TipLayer/TipBubble" unique_id=398748204]
 layout_mode = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
 
-[node name="TipLabel" type="Label" parent="TipBubble/MarginContainer" unique_id=1598739004]
-custom_minimum_size = Vector2(220, -1)
+[node name="TipLabel" type="Label" parent="TipLayer/TipBubble/MarginContainer" unique_id=1598739004]
+custom_minimum_size = Vector2(290, -1)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("18_6ty5d")
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 23
 text = "Dica do Sauim"
 horizontal_alignment = 1
 vertical_alignment = 1

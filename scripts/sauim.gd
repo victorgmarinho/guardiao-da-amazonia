@@ -58,11 +58,14 @@ const PRIORITY_URGENT: int = 2
 @onready var sprite: AnimatedSprite2D = \
 	$SauimSprite
 
+@onready var tip_layer: CanvasLayer = \
+	$TipLayer
+
 @onready var tip_bubble: PanelContainer = \
-	$TipBubble
+	$TipLayer/TipBubble
 
 @onready var tip_label: Label = \
-	$TipBubble/MarginContainer/TipLabel
+	$TipLayer/TipBubble/MarginContainer/TipLabel
 
 
 # =========================================================
@@ -111,6 +114,7 @@ func _ready() -> void:
 	original_sprite_position = sprite.position
 
 	tip_bubble.visible = false
+	tip_layer.layer = 10
 
 	# Posiciona imediatamente ao lado do jogador.
 	global_position = get_target_position()
@@ -145,9 +149,6 @@ func _physics_process(delta: float) -> void:
 		)
 
 	update_facing()
-
-	# Mantém o balão posicionado acima do Sauim.
-	update_tip_bubble_position()
 
 	if reaction_locked:
 		return
@@ -310,27 +311,3 @@ func hide_tip() -> void:
 	reaction_locked = false
 
 	play_animation(&"idle")
-
-
-# =========================================================
-# POSICIONAMENTO DO BALÃO
-# =========================================================
-
-func update_tip_bubble_position() -> void:
-	if not is_instance_valid(tip_bubble):
-		return
-
-	if not tip_bubble.visible:
-		return
-
-	# Considera a escala própria do balão.
-	var displayed_size: Vector2 = (
-		tip_bubble.size * tip_bubble.scale
-	)
-
-	# Centraliza horizontalmente e posiciona
-	# o balão acima do Sauim.
-	tip_bubble.position = Vector2(
-		-displayed_size.x / 2.0,
-		-displayed_size.y - 28.0
-	)

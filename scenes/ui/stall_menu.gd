@@ -43,14 +43,17 @@ var cached_inventory: Array[FoodData] = []
 
 func _ready() -> void:
 	root.visible = false
-	return_button.text = "Devolver"
+	return_button.hide()
 	return_button.disabled = true
-	# Sons de clique dos botões Devolver e Fechar.
+
+	# Mantém o botão Fechar e oculta o antigo botão de devolução.
 	close_button.pressed.connect(_play_stall_button_sfx)
-	return_button.pressed.connect(_play_stall_button_sfx)
 	close_button.pressed.connect(_on_close_button_pressed)
-	return_button.pressed.connect(_on_return_button_pressed)
+
+	# Coleta por arrastar e devolução por toque na mochila da barraca.
 	selection_basket.food_dropped.connect(_on_basket_food_dropped)
+	selection_basket.inventory_food_pressed.connect(_on_inventory_food_pressed)
+
 	get_viewport().size_changed.connect(update_responsive_layout)
 	foods_container.resized.connect(_layout_foods)
 	placement_rng.randomize()
@@ -104,27 +107,24 @@ func update_responsive_layout() -> void:
 
 	instruction_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	inventory_label.custom_minimum_size = Vector2.ZERO
-	inventory_label.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	inventory_label.custom_minimum_size = Vector2(0.0, 48.0)
+	inventory_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	inventory_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	inventory_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	
 # =========================================================
 # BOTOES RESPONSIVOS DA BARRACA
 # =========================================================
 
-	return_button.custom_minimum_size = Vector2(0.0, 46.0)
+# A devolução agora é feita tocando no alimento dentro da mochila
+# exibida na própria tela da barraca.
+	return_button.hide()
+	return_button.disabled = true
+
 	close_button.custom_minimum_size = Vector2(0.0, 46.0)
-
-	return_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	close_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-
-	footer.add_theme_constant_override("separation", 10)
-
-	return_button.add_theme_font_size_override("font_size", 14)
-	close_button.add_theme_font_size_override("font_size", 14)
-
-	return_button.add_theme_font_size_override("font_size", 22)
-	close_button.add_theme_font_size_override("font_size", 22)
-	inventory_label.add_theme_font_size_override("font_size", 22)
+	close_button.add_theme_font_size_override("font_size", 25)
+	inventory_label.add_theme_font_size_override("font_size", 25)
 
 	# Adia até os containers concluírem a distribuição do espaço.
 	call_deferred("_layout_foods")
@@ -132,31 +132,75 @@ func update_responsive_layout() -> void:
 func _on_close_button_pressed() -> void:
 	close_menu()
 
-func _on_return_button_pressed() -> void:
+func _on_inventory_food_pressed(index: int, food: FoodData) -> void:
 	if not is_open or is_animating or current_player == null or current_stall == null:
 		return
-	if current_player.get_selected_inventory_count() != 1:
-		status_label.text = "Selecione apenas um alimento na mochila."
-		return
-	var food: FoodData = current_player.get_selected_inventory_item()
 	if food == null:
 		return
+
+	# Confere se o botão ainda representa o item que ocupa esse índice.
+	var items: Array[FoodData] = current_player.get_inventory_copy()
+	if index < 0 or index >= items.size():
+		return
+	if items[index] != food:
+		return
+
+	# A barraca atual só aceita alimentos cadastrados nela.
 	if not current_stall.accepts_food(food):
-		status_label.text = food.item_name + " pertence a outra barraca."
+		var destination_name: String = _find_food_stall_name(food)
+		if destination_name.is_empty():
+			status_label.text = "%s não pertence à barraca de %s." % [food.item_name, current_stall.category_name]
+		else:
+			status_label.text = "%s deve ser devolvido à barraca de %s." % [food.item_name, destination_name]
+		AudioManager.play_sfx("order_error")
 		return
+
 	if not has_shelf_block_for_food(food):
-		status_label.text = "Prateleira de " + food.item_name + " não encontrada."
+		status_label.text = "Não foi encontrada uma prateleira para %s." % food.item_name
+		AudioManager.play_sfx("order_error")
 		return
-	var returned: FoodData = current_player.remove_selected_inventory_item()
+
+	# Remove exatamente o item tocado. Se a criação da opção na
+	# prateleira falhar, o alimento é devolvido à mochila.
+	var returned: FoodData = current_player.remove_item_at(index)
 	if returned == null:
+		status_label.text = "Não foi possível retirar o alimento da mochila."
 		return
+
 	if not return_food_to_shelf(returned):
 		current_player.add_food(returned)
 		status_label.text = "Não foi possível devolver o alimento."
+		AudioManager.play_sfx("order_error")
 		return
-	status_label.text = returned.item_name + " devolvido!"
+
+	status_label.text = returned.item_name + " devolvido à barraca!"
+	AudioManager.play_sfx("ui_click", -6.0)
 	update_inventory_label()
 	update_selection_basket()
+
+
+func _find_food_stall_name(food: FoodData) -> String:
+	if food == null:
+		return ""
+
+	var scene_root: Node = get_tree().current_scene
+	if scene_root == null or not scene_root.has_method("get_active_stalls"):
+		return ""
+
+	var active_stalls: Variant = scene_root.call("get_active_stalls")
+	if not active_stalls is Array:
+		return ""
+
+	for candidate in active_stalls:
+		if not candidate is FoodStall:
+			continue
+		if candidate == current_stall:
+			continue
+		var other_stall: FoodStall = candidate as FoodStall
+		if other_stall.accepts_food(food):
+			return other_stall.category_name
+
+	return ""
 
 func open_stall(stall: FoodStall, player: Player) -> void:
 	if is_open or stall == null or player == null:
@@ -175,7 +219,7 @@ func open_stall(stall: FoodStall, player: Player) -> void:
 	connect_player_signals()
 	current_player.set_controls_enabled(false)
 	category_label.text = current_stall.category_name
-	instruction_label.text = "Arraste os alimentos para a cesta de seleção."
+	instruction_label.text = "Arraste da prateleira para coletar. Toque em um alimento da mochila para devolver."
 	status_label.text = ""
 	build_shelf()
 	update_inventory_label()
@@ -374,26 +418,27 @@ func _animate_returned_option(option: FoodOptionButton) -> void:
 	tween.tween_property(option, "modulate:a", 1.0, 0.18)
 	tween.tween_property(option, "scale", Vector2.ONE, 0.18)
 
+
+
 func update_inventory_label() -> void:
 	if current_player == null:
 		inventory_label.text = "Mochila: --"
-		return_button.disabled = true
+		inventory_label.tooltip_text = ""
 		return
+
 	var amount: int = current_player.get_inventory_count()
 	var capacity: int = current_player.get_inventory_capacity()
-	var selected_count: int = current_player.get_selected_inventory_count()
-	inventory_label.text = "Mochila: %d/%d" % [amount, capacity]
-	inventory_label.tooltip_text = ""
-	if selected_count == 1:
-		var selected_food: FoodData = current_player.get_selected_inventory_item()
-		if selected_food != null:
-			inventory_label.tooltip_text = "Selecionado: " + selected_food.item_name
-		return_button.disabled = false
-	elif selected_count > 1:
-		inventory_label.tooltip_text = "%d selecionados" % selected_count
-		return_button.disabled = true
-	else:
-		return_button.disabled = true
+
+	inventory_label.text = (
+		"Mochila: %d/%d\nToque em um alimento para devolver."
+		% [amount, capacity]
+	)
+
+	inventory_label.tooltip_text = (
+		"Toque em um alimento para tentar devolvê-lo "
+		+ "à barraca atual."
+	)
+
 
 func update_selection_basket() -> void:
 	if current_player == null:
