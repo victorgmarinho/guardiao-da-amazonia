@@ -18,7 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://brqm4581q6vpf" path="res://assets/ui/contador_de_pedidos.png" id="12_yc10j"]
 [ext_resource type="PackedScene" uid="uid://5jr37taxegd8" path="res://scenes/tree.tscn" id="14_a8y0u"]
 [ext_resource type="Script" uid="uid://bjv1pic2ia0v0" path="res://scripts/painel_feedback.gd" id="14_y6deb"]
-[ext_resource type="PackedScene" uid="uid://b1ygy6tfuuki3" path="res://scenes/ui/pause_glossary_ui.tscn" id="15_dgi5k"]
+[ext_resource type="PackedScene" uid="uid://b1ygy6tfuuki3" path="res://scenes/ui/pause_glossary/pause_glossary_ui.tscn" id="15_dgi5k"]
 [ext_resource type="PackedScene" uid="uid://cqf32qmcgeaek" path="res://scenes/large_shrub.tscn" id="15_jkv2x"]
 [ext_resource type="Texture2D" uid="uid://bc062co8jy43" path="res://assets/ui/balao_pedido_correto.webp" id="15_og1vs"]
 [ext_resource type="Texture2D" uid="uid://nubo7j5w4vgw" path="res://assets/ui/cronometro_contador.webp" id="16_2f3dj"]
