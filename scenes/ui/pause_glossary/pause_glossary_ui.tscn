@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b1ygy6tfuuki3"]
+
+[ext_resource type="Script" uid="uid://dkpqxk2po4fyr" path="res://scenes/ui/pause_glossary/pause_glossary_ui.gd" id="1_pgl"]
+
+[node name="PauseGlossaryUI" type="CanvasLayer" unique_id=2036584691]
+process_mode = 3
+layer = 60
+script = ExtResource("1_pgl")

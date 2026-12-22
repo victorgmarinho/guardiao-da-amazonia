@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c0f8sbv5wlfgd"]
+
+[ext_resource type="Texture2D" uid="uid://ben6nierhaj0k" path="res://assets/environment/barco_1.png" id="1_n2poq"]
+[ext_resource type="Script" uid="uid://cdckxm23d3hu7" path="res://scenes/environment/boat_1.gd" id="1_vjfvw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_shn1o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_n2poq")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_106rf"]
+
+[node name="Boat1" type="Node2D" unique_id=403894903]
+script = ExtResource("1_vjfvw")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=584242453]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="StaticBody2D" unique_id=1588383735]
+sprite_frames = SubResource("SpriteFrames_shn1o")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1527985543]
+shape = SubResource("RectangleShape2D_106rf")

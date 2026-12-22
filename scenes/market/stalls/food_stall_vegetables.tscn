@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cg4amd5f5nfcs"]
+
+[ext_resource type="Script" uid="uid://coolsmy0swje0" path="res://scenes/market/stalls/food_stall.gd" id="1_0mx33"]
+[ext_resource type="Script" uid="uid://ov8fg7ija4th" path="res://scenes/market/food/food_data.gd" id="2_bbfi1"]
+[ext_resource type="Resource" uid="uid://ri5rlpu4namq" path="res://data/foods/vegetables/alface.tres" id="3_6ioon"]
+[ext_resource type="Resource" uid="uid://dbouhyaiffbcw" path="res://data/foods/vegetables/cenoura.tres" id="4_py30v"]
+[ext_resource type="Resource" uid="uid://cw2scx2ufsdao" path="res://data/foods/vegetables/jerimum.tres" id="5_sdsv5"]
+[ext_resource type="Resource" uid="uid://b3vw614vmsnui" path="res://data/foods/vegetables/tomate.tres" id="6_k54k5"]
+[ext_resource type="Texture2D" uid="uid://dij5tkymi6qma" path="res://assets/environment/barracas.png" id="7_0mx33"]
+[ext_resource type="Resource" uid="uid://q87yadqhgoxk" path="res://data/foods/vegetables/alface_spoiled.tres" id="7_y7cyt"]
+[ext_resource type="Resource" uid="uid://cy1yvt3hju2ip" path="res://data/foods/vegetables/cenoura_spoiled.tres" id="8_poege"]
+[ext_resource type="Resource" uid="uid://ddmmu2mtxbfqw" path="res://data/foods/vegetables/jerimum_spoiled.tres" id="9_ydkvj"]
+[ext_resource type="Resource" uid="uid://bx3r3l8buo406" path="res://data/foods/vegetables/tomate_spoiled.tres" id="10_sidq5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hluqm"]
+atlas = ExtResource("7_0mx33")
+region = Rect2(90, 0, 44, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6jpmr"]
+size = Vector2(110, 21.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_106rf"]
+
+[node name="FoodStallHortalicas" type="StaticBody2D" unique_id=1506693563]
+y_sort_enabled = true
+script = ExtResource("1_0mx33")
+category_name = "Hortaliças"
+available_foods = Array[ExtResource("2_bbfi1")]([ExtResource("3_6ioon"), ExtResource("4_py30v"), ExtResource("5_sdsv5"), ExtResource("6_k54k5")])
+unfit_foods = Array[ExtResource("2_bbfi1")]([ExtResource("7_y7cyt"), ExtResource("8_poege"), ExtResource("9_ydkvj"), ExtResource("10_sidq5")])
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=1331662489]
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_hluqm")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1277097711]
+position = Vector2(0, 18.25)
+shape = SubResource("RectangleShape2D_6jpmr")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=152238638]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=402578706]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_106rf")

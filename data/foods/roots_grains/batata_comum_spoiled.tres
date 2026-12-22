@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="FoodData" format=3 uid="uid://cb3ncvyrdofeb"]
 
-[ext_resource type="Texture2D" uid="uid://cc6bkkd0cqto7" path="res://data/foods/alimentos_30.png" id="1_canfk"]
-[ext_resource type="Script" uid="uid://ov8fg7ija4th" path="res://scripts/food_data.gd" id="2_vo8ru"]
+[ext_resource type="Texture2D" uid="uid://cc6bkkd0cqto7" path="res://assets/foods/alimentos_30.png" id="1_canfk"]
+[ext_resource type="Script" uid="uid://ov8fg7ija4th" path="res://scenes/market/food/food_data.gd" id="2_vo8ru"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mcsml"]
 atlas = ExtResource("1_canfk")

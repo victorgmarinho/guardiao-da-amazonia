@@ -1,7 +1,0 @@
-[gd_resource type="Theme" format=3 uid="uid://bpkm4fobb8qua"]
-
-[ext_resource type="FontFile" uid="uid://bmurncvl25m2s" path="res://fonts/PixelifySans-VariableFont_wght.ttf" id="1_8nfl2"]
-
-[resource]
-default_font = ExtResource("1_8nfl2")
-default_font_size = 22

@@ -1,0 +1,279 @@
+[gd_scene format=3 uid="uid://clfnd5pd8j7h"]
+
+[ext_resource type="Script" uid="uid://rq5g88it2gxw" path="res://scenes/ui/stall/stall_menu.gd" id="1_fvtln"]
+[ext_resource type="Script" uid="uid://dtpt6sqostgfp" path="res://scenes/ui/stall/selection_basket.gd" id="2_jyy3s"]
+[ext_resource type="FontFile" uid="uid://bmurncvl25m2s" path="res://assets/fonts/pixelify_sans_variable_wght.ttf" id="2_qanjv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cyft6"]
+bg_color = Color(0.14901961, 0.21960784, 0.1764706, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.63529414, 0.47843137, 0.28235295, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bwrbg"]
+bg_color = Color(0.20784314, 0.29411766, 0.23137255, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.34509805, 0.45490196, 0.35686275, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7m4qk"]
+bg_color = Color(0.20784314, 0.29411766, 0.23137255, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.63529414, 0.47843137, 0.28235295, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_csfyv"]
+bg_color = Color(0.24313726, 0.33333334, 0.27450982, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5176471, 0.5882353, 0.47843137, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f6dq2"]
+bg_color = Color(0.16078432, 0.24313726, 0.1882353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84313726, 0.7490196, 0.5137255, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_clw7o"]
+bg_color = Color(0.3137255, 0.41960785, 0.33333334, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7137255, 0.7882353, 0.6039216, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ncjbd"]
+bg_color = Color(0.18431373, 0.2509804, 0.21960784, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.34901962, 0.41960785, 0.3647059, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y8cq2"]
+bg_color = Color(0.3764706, 0.27450982, 0.19215687, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.76862746, 0.6039216, 0.36078432, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pvn76"]
+bg_color = Color(0.28627452, 0.20392157, 0.14117648, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94509804, 0.7921569, 0.5137255, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qakdl"]
+bg_color = Color(0.4627451, 0.3372549, 0.23529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94509804, 0.7921569, 0.5137255, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="StallMenu" type="CanvasLayer" unique_id=1987879512]
+layer = 20
+script = ExtResource("1_fvtln")
+
+[node name="Root" type="Control" parent="." unique_id=1647667192]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="Root" unique_id=1591759734]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.64705884)
+
+[node name="SafeMargins" type="MarginContainer" parent="Root" unique_id=748699341]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="CenterContainer" type="CenterContainer" parent="Root/SafeMargins" unique_id=735498614]
+layout_mode = 2
+
+[node name="StallPanel" type="PanelContainer" parent="Root/SafeMargins/CenterContainer" unique_id=1979174145]
+custom_minimum_size = Vector2(1000, 480)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cyft6")
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/SafeMargins/CenterContainer/StallPanel" unique_id=1937075053]
+layout_mode = 2
+theme_override_constants/margin_left = 35
+theme_override_constants/margin_top = 35
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="Content" type="VBoxContainer" parent="Root/SafeMargins/CenterContainer/StallPanel/MarginContainer" unique_id=997938024]
+layout_mode = 2
+
+[node name="CategoryLabel" type="Label" parent="Root/SafeMargins/CenterContainer/StallPanel/MarginContainer/Content" unique_id=1723669137]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qanjv")
+theme_override_font_sizes/font_size = 28
+text = "Carboidratos"
+horizontal_alignment = 1
+
+[node name="InstructionLabel" type="Label" parent="Root/SafeMargins/CenterContainer/StallPanel/MarginContainer/Content" unique_id=2108143888]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qanjv")
+theme_override_font_sizes/font_size = 20
+text = "Escolha os alimentos que deseja colocar na mochila"
+horizontal_alignment = 1
+
+[node name="MainArea" type="HBoxContainer" parent="Root/SafeMargins/CenterContainer/StallPanel/MarginContainer/Content" unique_id=589167735]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="FoodArea" type="PanelContainer" parent="Root/SafeMargins/CenterContainer/StallPanel/MarginContainer/Content/MainArea" unique_id=558806949]
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_bwrbg")
+
+[node name="FoodsContainer" type="Control" parent="Root/SafeMargins/CenterContainer/StallPanel/MarginContainer/Content/MainArea/FoodArea" unique_id=801329752]
+layout_mode = 2
+
+[node name="BasketColumn" type="VBoxContainer" parent="Root/SafeMargins/CenterContainer/StallPanel/MarginContainer/Content/MainArea" unique_id=1873671576]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SelectionBasket" type="PanelContainer" parent="Root/SafeMargins/CenterContainer/StallPanel/MarginContainer/Content/MainArea/BasketColumn" unique_id=830078939]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7m4qk")
+script = ExtResource("2_jyy3s")
+
+[node name="SelectionSlots" type="HBoxContainer" parent="Root/SafeMargins/CenterContainer/StallPanel/MarginContainer/Content/MainArea/BasketColumn/SelectionBasket" unique_id=1396715311]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="InventoryLabel" type="Label" parent="Root/SafeMargins/CenterContainer/StallPanel/MarginContainer/Content/MainArea/BasketColumn" unique_id=1509666030]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_qanjv")
+theme_override_font_sizes/font_size = 22
+text = "Mochila: 0/3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Footer" type="HBoxContainer" parent="Root/SafeMargins/CenterContainer/StallPanel/MarginContainer/Content/MainArea/BasketColumn" unique_id=1200193839]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DiscardButton" type="Button" parent="Root/SafeMargins/CenterContainer/StallPanel/MarginContainer/Content/MainArea/BasketColumn/Footer" unique_id=1606247577]
+custom_minimum_size = Vector2(100, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9490196, 0.9019608, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.61960787, 0.6627451, 0.61960787, 1)
+theme_override_fonts/font = ExtResource("2_qanjv")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_csfyv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_f6dq2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_clw7o")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ncjbd")
+text = "Descartar último"
+
+[node name="CloseButton" type="Button" parent="Root/SafeMargins/CenterContainer/StallPanel/MarginContainer/Content/MainArea/BasketColumn/Footer" unique_id=1165941319]
+custom_minimum_size = Vector2(80, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.972549, 0.89411765, 0.7176471, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_qanjv")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_y8cq2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pvn76")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qakdl")
+text = "FECHAR"
+
+[node name="FoodScroll" type="ScrollContainer" parent="Root/SafeMargins/CenterContainer/StallPanel/MarginContainer/Content" unique_id=2088586429]
+custom_maximum_size = Vector2(-1, 280)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="FoodGrid" type="GridContainer" parent="Root/SafeMargins/CenterContainer/StallPanel/MarginContainer/Content/FoodScroll" unique_id=825728102]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 35
+theme_override_constants/v_separation = 25
+columns = 2
+
+[node name="StatusLabel" type="Label" parent="Root/SafeMargins/CenterContainer/StallPanel/MarginContainer/Content" unique_id=479900981]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qanjv")
+theme_override_font_sizes/font_size = 24
+text = "\"\""
+horizontal_alignment = 1

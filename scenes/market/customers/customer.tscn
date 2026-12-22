@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cgbatd6pmmjns"]
+
+[ext_resource type="Script" uid="uid://cslwgp7qmlcm7" path="res://scenes/market/customers/customer.gd" id="1_ktfjk"]
+[ext_resource type="SpriteFrames" uid="uid://50yy7fq5o4h3" path="res://assets/characters/residents/clients/sprite_frames/client_masculine.tres" id="2_8qg4y"]
+[ext_resource type="SpriteFrames" uid="uid://dq604do8g0ayd" path="res://assets/characters/residents/clients/sprite_frames/client_feminine.tres" id="3_rjbu2"]
+[ext_resource type="SpriteFrames" uid="uid://hyo6pyq7gsrh" path="res://assets/characters/residents/clients/sprite_frames/client_child.tres" id="4_qqxhk"]
+[ext_resource type="SpriteFrames" uid="uid://bbwfoaetejns5" path="res://assets/characters/residents/clients/sprite_frames/client_elder.tres" id="5_846g6"]
+[ext_resource type="PackedScene" uid="uid://kh82qi3tl0gb" path="res://scenes/ui/shared/speech_bubble.tscn" id="6_846g6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pm32s"]
+radius = 14.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t2aad"]
+radius = 26.076809
+
+[node name="Customer" type="CharacterBody2D" unique_id=195256673]
+scale = Vector2(2, 2)
+script = ExtResource("1_ktfjk")
+speed = 110.0
+client_variations = Array[SpriteFrames]([ExtResource("2_8qg4y"), ExtResource("3_rjbu2"), ExtResource("4_qqxhk"), ExtResource("5_846g6")])
+
+[node name="ClientSprite" type="AnimatedSprite2D" parent="." unique_id=791336703]
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("5_846g6")
+animation = &"walk_right"
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=975796502]
+shape = SubResource("CircleShape2D_pm32s")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1091030946]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1486463693]
+shape = SubResource("CircleShape2D_t2aad")
+
+[node name="OrderLabel" type="Label" parent="." unique_id=758201876]
+offset_left = -105.0
+offset_top = -105.0
+offset_right = -51.0
+offset_bottom = -82.0
+theme_override_font_sizes/font_size = 18
+text = "Pedido"
+
+[node name="MessageLabel" type="Label" parent="." unique_id=138422137]
+offset_left = -130.0
+offset_top = 60.0
+offset_right = -90.0
+offset_bottom = 83.0
+theme_override_font_sizes/font_size = 18
+text = "vazio"
+
+[node name="SpeechBubble" parent="." unique_id=266115359 instance=ExtResource("6_846g6")]
+offset_left = -35.0
+offset_top = -120.0
+offset_right = 145.0
+offset_bottom = -30.0
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 10.0
+target_desired_distance = 8.0
+avoidance_enabled = true
+radius = 28.0
+neighbor_distance = 160.0
+max_neighbors = 8
+time_horizon_agents = 1.25
+max_speed = 120.0
