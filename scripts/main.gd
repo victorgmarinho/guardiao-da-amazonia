@@ -1,24 +1,7 @@
 extends Node2D
 
 
-# =========================================================
-# ALIMENTOS DOS PEDIDOS
-# =========================================================
-
-# Grupos educativos: não são equivalentes às categorias das barracas.
-# Os nomes devem coincidir com FoodData.item_name.
-const CARBOIDRATOS: Array[String] = [
-	"Arroz", "Batata comum", "Batata-doce", "Macaxeira", "Milho", "Tapioca"
-]
-
-const PROTEINAS: Array[String] = [
-	"Carne de caça", "Frango", "Ovo", "Tambaqui", "Pacu", "Jaraqui"
-]
-
-const VITAMINAS_MINERAIS: Array[String] = [
-	"Açaí", "Alface", "Banana", "Cenoura", "Cupuaçu", "Jerimum",
-	"Laranja", "Mamão", "Manga", "Melancia", "Tomate"
-]
+const ORDER_GENERATOR := preload("res://scripts/order_generator.gd")
 
 # Pedidos usam apenas recursos realmente disponíveis nas barracas.
 var food_catalog: Array[FoodData] = []
@@ -341,7 +324,7 @@ func _ready() -> void:
 
 	validate_stall_references()
 	build_food_catalog()
-	validate_food_groups()
+	ORDER_GENERATOR.validate_food_groups(food_catalog)
 
 	player.inventory_changed.connect(update_inventory_display)
 	player.inventory_selection_changed.connect(_on_inventory_selection_changed)
@@ -485,29 +468,6 @@ func build_food_catalog() -> void:
 			seen[key] = true
 			food_catalog.append(food)
 	print("Catálogo de pedidos: ", food_catalog.size(), " alimentos próprios.")
-
-
-func has_food_in_catalog(name: String) -> bool:
-	var key: String = name.strip_edges().to_lower()
-	for food in food_catalog:
-		if food.item_name.strip_edges().to_lower() == key:
-			return true
-	return false
-
-
-func get_available_group(group: Array[String]) -> Array[String]:
-	var options: Array[String] = []
-	for food_name in group:
-		if has_food_in_catalog(food_name):
-			options.append(food_name)
-	return options
-
-
-func validate_food_groups() -> void:
-	for food_name in CARBOIDRATOS + PROTEINAS + VITAMINAS_MINERAIS:
-		if not has_food_in_catalog(food_name):
-			push_warning("Alimento não cadastrado em nenhuma barraca: " + food_name)
-
 
 
 # =========================================================
@@ -788,90 +748,7 @@ func update_stage_progression() -> void:
 
 
 func generate_order_for_current_stage() -> Array[String]:
-	var new_order: Array[String] = []
-
-	# Estágio 1: 4 pedidos (0–3), dois carboidratos.
-	if current_stage == 1:
-		return get_random_foods_from_group(
-			CARBOIDRATOS,
-			2
-		)
-
-	# Estágio 2: 6 pedidos (4–9), carboidrato + proteína.
-	if current_stage == 2:
-		new_order.append(
-			get_random_food_from_group(
-				CARBOIDRATOS
-			)
-		)
-
-		new_order.append(
-			get_random_food_from_group(
-				PROTEINAS
-			)
-		)
-
-		return new_order
-
-	# 11+:
-	# um de cada grupo.
-	new_order.append(
-		get_random_food_from_group(
-			CARBOIDRATOS
-		)
-	)
-
-	new_order.append(
-		get_random_food_from_group(
-			PROTEINAS
-		)
-	)
-
-	new_order.append(
-		get_random_food_from_group(
-			VITAMINAS_MINERAIS
-		)
-	)
-
-	return new_order
-
-
-func get_random_food_from_group(
-	food_group: Array[String]
-) -> String:
-	var options: Array[String] = get_available_group(food_group)
-	if options.is_empty():
-		push_error("Não há alimentos disponíveis para um grupo de pedidos.")
-		return ""
-	return options.pick_random()
-
-
-func get_random_foods_from_group(
-	food_group: Array[String],
-	amount: int
-) -> Array[String]:
-	var result: Array[String] = []
-
-	if food_group.is_empty():
-		return result
-
-	var options: Array[String] = get_available_group(food_group)
-
-	options.shuffle()
-
-	var safe_amount: int = mini(
-		amount,
-		options.size()
-	)
-
-	for index in range(
-		safe_amount
-	):
-		result.append(
-			options[index]
-		)
-
-	return result
+	return ORDER_GENERATOR.create_candidate(current_stage, food_catalog)
 
 
 func are_orders_equivalent(
