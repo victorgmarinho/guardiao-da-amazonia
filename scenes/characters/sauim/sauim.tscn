@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://bqcquurp2rgo5"]
+
+[ext_resource type="Script" uid="uid://bc5w0cyuegt35" path="res://scenes/characters/sauim/sauim.gd" id="1_0irlo"]
+[ext_resource type="Texture2D" uid="uid://beqfmq2lwke71" path="res://assets/characters/sauim/alert/0.png" id="2_6ty5d"]
+[ext_resource type="Texture2D" uid="uid://dcvnpx55wx8lp" path="res://assets/characters/sauim/alert/1.png" id="3_0jy7r"]
+[ext_resource type="Texture2D" uid="uid://bb0ne235beq66" path="res://assets/characters/sauim/alert/2.png" id="4_odb3y"]
+[ext_resource type="Texture2D" uid="uid://dh6nigvbw1b4s" path="res://assets/characters/sauim/alert/3.png" id="5_01ytw"]
+[ext_resource type="Texture2D" uid="uid://cg6ados1dn6hi" path="res://assets/characters/sauim/happy/0.png" id="6_bshha"]
+[ext_resource type="Texture2D" uid="uid://bb310mfbmspjg" path="res://assets/characters/sauim/happy/1.png" id="7_p8w27"]
+[ext_resource type="Texture2D" uid="uid://c6l4wxddtcgrv" path="res://assets/characters/sauim/happy/2.png" id="8_q8cgs"]
+[ext_resource type="Texture2D" uid="uid://di20s37lt77qv" path="res://assets/characters/sauim/happy/3.png" id="9_yuwld"]
+[ext_resource type="Texture2D" uid="uid://bx2yj2lto0fmx" path="res://assets/characters/sauim/idle/0.png" id="10_notaq"]
+[ext_resource type="Texture2D" uid="uid://4dkfulsehuvn" path="res://assets/characters/sauim/idle/1.png" id="11_g4eop"]
+[ext_resource type="Texture2D" uid="uid://dmfmpbqde0exi" path="res://assets/characters/sauim/idle/2.png" id="12_n3vur"]
+[ext_resource type="Texture2D" uid="uid://d03h5pxgcocfk" path="res://assets/characters/sauim/idle/3.png" id="13_2ai5k"]
+[ext_resource type="Texture2D" uid="uid://dlfk4r0uhkqdf" path="res://assets/characters/sauim/move/0.png" id="14_mmelw"]
+[ext_resource type="Texture2D" uid="uid://si58oe8e7cbt" path="res://assets/characters/sauim/move/1.png" id="15_l4k1o"]
+[ext_resource type="Texture2D" uid="uid://b31jfosu4cjma" path="res://assets/characters/sauim/move/2.png" id="16_6iii1"]
+[ext_resource type="Texture2D" uid="uid://rwka7tru767u" path="res://assets/characters/sauim/move/3.png" id="17_qqay8"]
+[ext_resource type="Script" uid="uid://cxgtd6watyvcg" path="res://scenes/characters/sauim/tip_layer.gd" id="18_0jy7r"]
+[ext_resource type="FontFile" uid="uid://bmurncvl25m2s" path="res://assets/fonts/pixelify_sans_variable_wght.ttf" id="18_6ty5d"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_106rf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_6ty5d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0jy7r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_odb3y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_01ytw")
+}],
+"loop": 0,
+"name": &"alert",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_bshha")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_p8w27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_q8cgs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_yuwld")
+}],
+"loop": 0,
+"name": &"happy",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_notaq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_g4eop")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_n3vur")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_2ai5k")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_mmelw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_l4k1o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_6iii1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_qqay8")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 6.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0jy7r"]
+bg_color = Color(0, 0, 0, 0.7882353)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Sauim" type="Node2D" unique_id=949723418]
+scale = Vector2(2, 2)
+script = ExtResource("1_0irlo")
+
+[node name="SauimSprite" type="AnimatedSprite2D" parent="." unique_id=1889369788]
+sprite_frames = SubResource("SpriteFrames_106rf")
+animation = &"move"
+
+[node name="TipLayer" type="CanvasLayer" parent="." unique_id=881972882]
+layer = 10
+script = ExtResource("18_0jy7r")
+bubble_offset = Vector2(0, 80)
+
+[node name="TipBubble" type="PanelContainer" parent="TipLayer" unique_id=1256714367]
+z_index = 10
+custom_minimum_size = Vector2(220, 0)
+offset_left = -220.0
+offset_top = -170.0
+offset_right = 185.88239
+offset_bottom = -100.0
+scale = Vector2(0.85, 0.85)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0jy7r")
+
+[node name="MarginContainer" type="MarginContainer" parent="TipLayer/TipBubble" unique_id=398748204]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="TipLabel" type="Label" parent="TipLayer/TipBubble/MarginContainer" unique_id=1598739004]
+custom_minimum_size = Vector2(290, -1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("18_6ty5d")
+theme_override_font_sizes/font_size = 23
+text = "Dica do Sauim"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

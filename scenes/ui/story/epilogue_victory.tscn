@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c8ewqg6oqsuda"]
 
 [ext_resource type="Script" uid="uid://dwb3shrcdqloj" path="res://scenes/ui/story/story_screen.gd" id="1_0g2en"]
-[ext_resource type="Texture2D" uid="uid://dows8pkjfg3qs" path="res://assets/ui/interface_inicio_e_fim_da fase.png" id="2_57bxv"]
-[ext_resource type="FontFile" uid="uid://bmurncvl25m2s" path="res://fonts/PixelifySans-VariableFont_wght.ttf" id="3_gpmfi"]
+[ext_resource type="Texture2D" uid="uid://dows8pkjfg3qs" path="res://assets/ui/interface_inicio_e_fim_da_fase.png" id="2_57bxv"]
+[ext_resource type="FontFile" uid="uid://bmurncvl25m2s" path="res://assets/fonts/pixelify_sans_variable_wght.ttf" id="3_gpmfi"]
 
 [node name="StoryScreen" type="Control" unique_id=326529599]
 layout_mode = 3

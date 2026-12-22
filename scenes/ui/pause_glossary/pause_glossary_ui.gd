@@ -3,10 +3,10 @@ extends CanvasLayer
 ## Instancie scenes/ui/pause_glossary_ui.tscn como FILHO DIRETO de Main.
 ## Não altera os scripts de pedidos, inventário ou barracas.
 
-const GAME_FONT_PATH := "res://fonts/PixelifySans-VariableFont_wght.ttf"
+const GAME_FONT_PATH := "res://assets/fonts/pixelify_sans_variable_wght.ttf"
 const BOOK_ICON_PATH := "res://assets/ui/icon_livro_glossario.svg"
 const PAUSE_ICON_PATH := "res://assets/ui/botao_configuracoes.png"
-const MAIN_MENU_PATH := "res://scenes/main_menu.tscn"
+const MAIN_MENU_PATH := "res://scenes/ui/main_menu/main_menu.tscn"
 const CATEGORY_ALL := "Todos"
 const CATEGORIES: Array[String] = [
 	"Todos", "Raízes e Grãos", "Proteínas", "Frutas", "Hortaliças"

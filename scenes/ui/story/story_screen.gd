@@ -20,8 +20,8 @@ enum ScreenMode {
 @export var allow_skip: bool = true
 
 @export_category("Cenas de destino")
-@export_file("*.tscn") var gameplay_scene_path: String = "res://scenes/main.tscn"
-@export_file("*.tscn") var menu_scene_path: String = "res://scenes/main_menu.tscn"
+@export_file("*.tscn") var gameplay_scene_path: String = "res://scenes/market/main.tscn"
+@export_file("*.tscn") var menu_scene_path: String = "res://scenes/ui/main_menu/main_menu.tscn"
 
 
 # =========================================================

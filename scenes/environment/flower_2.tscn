@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://clfkthscx8jfw"]
 
-[ext_resource type="Texture2D" uid="uid://dds67gr4f6o6q" path="res://assets/environment/flor-2.png" id="1_qow7w"]
+[ext_resource type="Texture2D" uid="uid://dds67gr4f6o6q" path="res://assets/environment/flor_2.png" id="1_qow7w"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_shn1o"]
 animations = [{

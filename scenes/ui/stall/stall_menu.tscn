@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://rq5g88it2gxw" path="res://scenes/ui/stall/stall_menu.gd" id="1_fvtln"]
 [ext_resource type="Script" uid="uid://dtpt6sqostgfp" path="res://scenes/ui/stall/selection_basket.gd" id="2_jyy3s"]
-[ext_resource type="FontFile" uid="uid://bmurncvl25m2s" path="res://fonts/PixelifySans-VariableFont_wght.ttf" id="2_qanjv"]
+[ext_resource type="FontFile" uid="uid://bmurncvl25m2s" path="res://assets/fonts/pixelify_sans_variable_wght.ttf" id="2_qanjv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cyft6"]
 bg_color = Color(0.14901961, 0.21960784, 0.1764706, 1)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://348ljwumcxds"]
 
-[ext_resource type="Texture2D" uid="uid://crraruwcpa3ua" path="res://assets/environment/barco-2.png" id="1_t5mx1"]
+[ext_resource type="Texture2D" uid="uid://crraruwcpa3ua" path="res://assets/environment/barco_2.png" id="1_t5mx1"]
 [ext_resource type="Script" uid="uid://cq2quhvay63wt" path="res://scenes/environment/boat_2.gd" id="1_yayfm"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_shn1o"]

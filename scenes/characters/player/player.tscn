@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://c4qf18eb54dt"]
+
+[ext_resource type="Script" uid="uid://c8uqid3crjfaa" path="res://scenes/characters/player/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://bb61bmjgheem0" path="res://assets/characters/player/idle_down/0.png" id="2_ujl30"]
+[ext_resource type="Texture2D" uid="uid://daubpw4jcj14h" path="res://assets/characters/player/idle_down/1.png" id="3_31cv2"]
+[ext_resource type="FontFile" uid="uid://bp45w0agoclxt" path="res://assets/ui/fonts/m5x7.ttf" id="4_dqkch"]
+[ext_resource type="Texture2D" uid="uid://blbnmfxg4lr0a" path="res://assets/characters/player/idle_down/2.png" id="4_pf23h"]
+[ext_resource type="Texture2D" uid="uid://pcx415svf044" path="res://assets/characters/player/idle_down/3.png" id="5_dt7fs"]
+[ext_resource type="Texture2D" uid="uid://nquwt4c2q131" path="res://assets/characters/player/idle_side/0.png" id="6_wqfne"]
+[ext_resource type="Texture2D" uid="uid://0crl0vir6uj3" path="res://assets/characters/player/idle_side/1.png" id="7_wnwbv"]
+[ext_resource type="Texture2D" uid="uid://dat5w5867neqq" path="res://assets/characters/player/idle_side/2.png" id="8_gl8cc"]
+[ext_resource type="Texture2D" uid="uid://c4jo5l0tewktx" path="res://assets/characters/player/idle_side/3.png" id="9_487ah"]
+[ext_resource type="Texture2D" uid="uid://cn46pjjurl1i2" path="res://assets/characters/player/idle_up/0.png" id="10_md1ol"]
+[ext_resource type="Texture2D" uid="uid://cv08e7w4he4jc" path="res://assets/characters/player/idle_up/1.png" id="11_bj30b"]
+[ext_resource type="Texture2D" uid="uid://rhdfsptidmlg" path="res://assets/characters/player/idle_up/2.png" id="12_jc3p3"]
+[ext_resource type="Texture2D" uid="uid://crapy63og4ntl" path="res://assets/characters/player/idle_up/3.png" id="13_hax0n"]
+[ext_resource type="Texture2D" uid="uid://nfgsh3kmsecl" path="res://assets/characters/player/walk_down/0.png" id="14_t4otl"]
+[ext_resource type="Texture2D" uid="uid://8hi6ft5k88vj" path="res://assets/characters/player/walk_down/1.png" id="15_j2b1d"]
+[ext_resource type="Texture2D" uid="uid://bhmu0uih2otmu" path="res://assets/characters/player/walk_down/2.png" id="16_cs1tg"]
+[ext_resource type="Texture2D" uid="uid://bb615xgstf1gd" path="res://assets/characters/player/walk_down/3.png" id="17_2dvfe"]
+[ext_resource type="Texture2D" uid="uid://svlfbrjfww87" path="res://assets/characters/player/walk_side/0.png" id="18_giy8y"]
+[ext_resource type="Texture2D" uid="uid://ef1xc12308jn" path="res://assets/characters/player/walk_side/1.png" id="19_fdfoy"]
+[ext_resource type="Texture2D" uid="uid://bgx5gm4k5221r" path="res://assets/characters/player/walk_side/2.png" id="20_hhpqf"]
+[ext_resource type="Texture2D" uid="uid://4lfo3pw8g4tb" path="res://assets/characters/player/walk_side/3.png" id="21_g5jhy"]
+[ext_resource type="Texture2D" uid="uid://ddpxhv70nrwcv" path="res://assets/characters/player/walk_up/0.png" id="22_holxr"]
+[ext_resource type="Texture2D" uid="uid://dkv7gpqtcjib2" path="res://assets/characters/player/walk_up/1.png" id="23_mx1m4"]
+[ext_resource type="Texture2D" uid="uid://ycjukopieusa" path="res://assets/characters/player/walk_up/2.png" id="24_4gjji"]
+[ext_resource type="Texture2D" uid="uid://br20vogda0r65" path="res://assets/characters/player/walk_up/3.png" id="25_u2ulf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6jpmr"]
+radius = 8.006942
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_106rf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ujl30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_31cv2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_pf23h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_dt7fs")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_wqfne")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_wnwbv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_gl8cc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_487ah")
+}],
+"loop": 1,
+"name": &"idle_side",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_md1ol")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_bj30b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_jc3p3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_hax0n")
+}],
+"loop": 1,
+"name": &"idle_up",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_t4otl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_j2b1d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_cs1tg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_2dvfe")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_giy8y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_fdfoy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_hhpqf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_g5jhy")
+}],
+"loop": 1,
+"name": &"walk_side",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("22_holxr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_mx1m4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_4gjji")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_u2ulf")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j5e2u"]
+radius = 7.28011
+
+[node name="Player" type="CharacterBody2D" unique_id=763460162]
+scale = Vector2(6, 6)
+motion_mode = 1
+script = ExtResource("1_g2els")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1512931809]
+shape = SubResource("CircleShape2D_6jpmr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=997945858]
+sprite_frames = SubResource("SpriteFrames_106rf")
+animation = &"idle_side"
+
+[node name="InteractionDetector" type="Area2D" parent="." unique_id=827361826]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionDetector" unique_id=227114371]
+shape = SubResource("CircleShape2D_j5e2u")
+
+[node name="InteractionHint" type="Label" parent="." unique_id=1052151319]
+visible = false
+offset_left = -52.0
+offset_top = -15.0
+offset_right = 8.0
+theme_override_fonts/font = ExtResource("4_dqkch")
+theme_override_font_sizes/font_size = 15
+text = "Interagir"
