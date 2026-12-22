@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c0f8sbv5wlfgd"]
 
 [ext_resource type="Texture2D" uid="uid://ben6nierhaj0k" path="res://assets/environment/barco-1.png" id="1_n2poq"]
-[ext_resource type="Script" uid="uid://cdckxm23d3hu7" path="res://scenes/boat_1.gd" id="1_vjfvw"]
+[ext_resource type="Script" uid="uid://cdckxm23d3hu7" path="res://scenes/environment/boat_1.gd" id="1_vjfvw"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_shn1o"]
 animations = [{
