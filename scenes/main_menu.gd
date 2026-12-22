@@ -5,7 +5,7 @@ extends Control
 # =========================================================
 
 const GAME_SCENE_PATH := "res://scenes/main.tscn"
-const PROLOGUE_SCENE_PATH := "res://scenes/story_screen.tscn"
+const PROLOGUE_SCENE_PATH := "res://scenes/ui/story/story_screen.tscn"
 const SETTINGS_SAVE_PATH := "user://settings.cfg"
 
 const PANEL_ANIMATION_DURATION := 0.30 # Somente Configurações

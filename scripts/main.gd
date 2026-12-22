@@ -1817,7 +1817,7 @@ func return_to_main_menu() -> void:
 	# O epílogo só aparece depois de vencer a missão.
 	
 	if mission_won:
-		destination_path = "res://scenes/epilogue_victory.tscn"
+		destination_path = "res://scenes/ui/story/epilogue_victory.tscn"
 
 	var error: Error = get_tree().change_scene_to_file(destination_path)
 	if error != OK:
