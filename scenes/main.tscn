@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://b0dnhnoxsrmgp" path="res://scenes/food_stall_graos.tscn" id="5_tefeu"]
 [ext_resource type="PackedScene" uid="uid://gl3rdftktetn" path="res://scenes/food_stall_proteinas.tscn" id="6_85g3d"]
 [ext_resource type="PackedScene" uid="uid://c8f555vx1fbti" path="res://scenes/food_stall_frutas.tscn" id="7_choun"]
-[ext_resource type="PackedScene" uid="uid://clfnd5pd8j7h" path="res://scenes/ui/stall_menu.tscn" id="7_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://clfnd5pd8j7h" path="res://scenes/ui/stall/stall_menu.tscn" id="7_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://cg4amd5f5nfcs" path="res://scenes/food_stall_hortalicas.tscn" id="9_a8y0u"]
 [ext_resource type="PackedScene" uid="uid://bqcquurp2rgo5" path="res://scenes/sauim.tscn" id="9_ya4ey"]
 [ext_resource type="Script" uid="uid://bw73ddscyt8xe" path="res://scripts/camera_2d.gd" id="11_2f3dj"]

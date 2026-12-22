@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://n2sdpjn3jgqm"]
 
-[ext_resource type="Script" uid="uid://cpa3pyxxpaixy" path="res://scenes/ui/food_option_button.gd" id="1_nv61t"]
+[ext_resource type="Script" uid="uid://cpa3pyxxpaixy" path="res://scenes/ui/stall/food_option_button.gd" id="1_nv61t"]
 
 [node name="FoodOptionButton" type="VBoxContainer" unique_id=1446994434]
 custom_minimum_size = Vector2(130, 125)

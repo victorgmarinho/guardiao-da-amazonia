@@ -3,7 +3,7 @@ extends CanvasLayer
 
 signal food_collected(food: FoodData)
 
-const FOOD_OPTION_SCENE: PackedScene = preload("res://scenes/ui/food_option_button.tscn")
+const FOOD_OPTION_SCENE: PackedScene = preload("res://scenes/ui/stall/food_option_button.tscn")
 const PANEL_WIDTH: float = 1080.0
 const PANEL_HEIGHT: float = 570.0
 const FOOD_SIZE := Vector2(68.0, 72.0)
